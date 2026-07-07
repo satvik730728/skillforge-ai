@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans antialiased text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-950;
+    overflow-x: hidden;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  ::selection {
+    @apply bg-brand-500/30 text-brand-900 dark:text-white;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 dark:bg-slate-900/50 backdrop-blur-xl border border-white/40 dark:border-white/10;
+  }
+  .glass-card {
+    @apply glass rounded-2xl shadow-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold text-white
+           bg-gradient-to-r from-brand-600 to-accent-600 hover:from-brand-700 hover:to-accent-600
+           shadow-glow transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+           focus:outline-none focus:ring-2 focus:ring-brand-500/50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold
+           bg-white/80 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100
+           border border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800
+           transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+           focus:outline-none focus:ring-2 focus:ring-brand-500/40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium
+           text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800
+           transition-colors duration-200;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60
+           px-4 py-2.5 text-slate-800 dark:text-slate-100 placeholder:text-slate-400
+           focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500
+           transition-all duration-200;
+  }
+  .label {
+    @apply text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+  .section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-accent-500 to-pink-500;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-slate-800/70
+           border border-slate-200/70 dark:border-slate-700/70
+           px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 backdrop-blur;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-glow;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.25); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.45); }
+
+/* Markdown-ish content — shared by the <Markdown /> component. */
+.prose-ai p { @apply mb-3 leading-relaxed text-slate-700 dark:text-slate-200; }
+.prose-ai h1, .prose-ai h2, .prose-ai h3, .prose-ai h4 { @apply font-semibold text-slate-900 dark:text-white; }
+.prose-ai h1 { @apply text-2xl font-display font-bold mt-5 mb-3; }
+.prose-ai h2 { @apply text-xl font-display font-semibold mt-5 mb-2 pb-1.5 border-b border-slate-200/70 dark:border-slate-700/60; }
+.prose-ai h3 { @apply text-lg mt-4 mb-2; }
+.prose-ai h4 { @apply text-base mt-3 mb-1.5; }
+.prose-ai ul { @apply list-disc pl-6 my-3 space-y-1.5 marker:text-brand-500 dark:marker:text-brand-400; }
+.prose-ai ol { @apply list-decimal pl-6 my-3 space-y-1.5 marker:text-brand-500 dark:marker:text-brand-400 marker:font-semibold; }
+.prose-ai li { @apply leading-relaxed text-slate-700 dark:text-slate-200; }
+.prose-ai li.task-list-item { @apply list-none -ml-6 flex items-start gap-2; }
+.prose-ai li > input[type="checkbox"] { @apply mt-1 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800; }
+.prose-ai strong { @apply font-semibold text-slate-900 dark:text-white; }
+.prose-ai em { @apply italic; }
+.prose-ai del { @apply line-through text-slate-500 dark:text-slate-400; }
+.prose-ai code { @apply px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-pink-600 dark:text-pink-300 text-[0.85em] font-mono border border-slate-200/70 dark:border-slate-700/70; }
+.prose-ai pre { @apply bg-slate-900 dark:bg-slate-950 text-slate-100 rounded-xl p-4 overflow-x-auto my-4 text-sm font-mono border border-slate-800/80 shadow-sm; }
+.prose-ai pre code { @apply bg-transparent text-slate-100 p-0 border-0; }
+.prose-ai a { @apply text-brand-600 dark:text-brand-400 underline underline-offset-2 hover:text-brand-700 dark:hover:text-brand-300; }
+.prose-ai blockquote { @apply border-l-4 border-brand-400/80 bg-brand-50/40 dark:bg-brand-900/20 pl-4 pr-2 py-2 italic text-slate-700 dark:text-slate-200 my-3 rounded-r-lg; }
+.prose-ai hr { @apply my-5 border-t border-slate-200/80 dark:border-slate-700/80; }
+.prose-ai table { @apply w-full text-sm my-4 border-collapse rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700; }
+.prose-ai thead { @apply bg-slate-100 dark:bg-slate-800; }
+.prose-ai th { @apply text-left px-3 py-2 font-semibold border-b border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100; }
+.prose-ai td { @apply px-3 py-2 border-b border-slate-100 dark:border-slate-800 align-top text-slate-700 dark:text-slate-200; }
+.prose-ai tr:last-child td { @apply border-b-0; }
+
+/* highlight.js token classes (rehype-highlight output). Light variant
+   gets overridden for non-dark themes. */
+.hljs { color: #c9d1d9; background: transparent; }
+.hljs-comment, .hljs-quote { color: #8b949e; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-link { color: #ff7b72; }
+.hljs-string, .hljs-attr, .hljs-template-tag, .hljs-template-variable, .hljs-type, .hljs-addition { color: #a5d6ff; }
+.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-meta, .hljs-built_in, .hljs-builtin-name, .hljs-params { color: #d2a8ff; }
+.hljs-title, .hljs-class .hljs-title, .hljs-title.class_ { color: #ffa657; }
+.hljs-variable, .hljs-template-variable, .hljs-regexp, .hljs-deletion { color: #ffa198; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* Light theme override: use the github-light palette when not in dark mode. */
+:root:not(.dark) .prose-ai pre code.hljs,
+:root:not(.dark) .prose-ai pre .hljs { color: #24292f; }
+:root:not(.dark) .prose-ai pre .hljs-comment,
+:root:not(.dark) .prose-ai pre .hljs-quote { color: #6e7781; font-style: italic; }
+:root:not(.dark) .prose-ai pre .hljs-keyword,
+:root:not(.dark) .prose-ai pre .hljs-selector-tag,
+:root:not(.dark) .prose-ai pre .hljs-literal,
+:root:not(.dark) .prose-ai pre .hljs-section,
+:root:not(.dark) .prose-ai pre .hljs-link { color: #cf222e; }
+:root:not(.dark) .prose-ai pre .hljs-string,
+:root:not(.dark) .prose-ai pre .hljs-attr,
+:root:not(.dark) .prose-ai pre .hljs-template-tag,
+:root:not(.dark) .prose-ai pre .hljs-type,
+:root:not(.dark) .prose-ai pre .hljs-addition { color: #0a3069; }
+:root:not(.dark) .prose-ai pre .hljs-number,
+:root:not(.dark) .prose-ai pre .hljs-symbol,
+:root:not(.dark) .prose-ai pre .hljs-bullet,
+:root:not(.dark) .prose-ai pre .hljs-meta,
+:root:not(.dark) .prose-ai pre .hljs-built_in,
+:root:not(.dark) .prose-ai pre .hljs-builtin-name,
+:root:not(.dark) .prose-ai pre .hljs-params { color: #0550ae; }
+:root:not(.dark) .prose-ai pre .hljs-title,
+:root:not(.dark) .prose-ai pre .hljs-class .hljs-title,
+:root:not(.dark) .prose-ai pre .hljs-title.class_ { color: #953800; }
+:root:not(.dark) .prose-ai pre .hljs-variable,
+:root:not(.dark) .prose-ai pre .hljs-template-variable,
+:root:not(.dark) .prose-ai pre .hljs-regexp,
+:root:not(.dark) .prose-ai pre .hljs-deletion { color: #82071e; }
+
+/* Animated background grid */
+.bg-animated {
+  background-image:
+    linear-gradient(rgba(99,102,241,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: shimmer 30s linear infinite;
+}
+
+/* Aurora blob */
+.aurora {
+  position: absolute;
+  filter: blur(80px);
+  opacity: 0.55;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+/* Toast entrance — keep the keyframe local so we don't depend on a
+   third-party animation library. */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

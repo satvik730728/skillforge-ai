@@ -1,0 +1,27 @@
+# Render Blueprint — one-click deploy of the SkillForge AI backend.
+# Usage: Render Dashboard → New → Blueprint → connect this repo.
+# You will still need to set MONGO_URI, CLIENT_ORIGIN, and the
+# Firebase service account (see README "Deployment" section).
+
+services:
+  - type: web
+    name: skillforge-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      # Set these in the Render dashboard before the first deploy.
+      # Marked sync: false so Render treats them as secrets.
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
